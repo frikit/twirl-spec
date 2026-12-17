@@ -5,6 +5,7 @@
 //   sbt 'set ThisBuild / version := "0.0.0-CONSUMER"' publishLocal
 //   cd consumer && sbt test
 val twirlSpecVersion = sys.props.getOrElse("twirlspec.version", "0.0.0-CONSUMER")
+val randomDataGeneratorVersion = "0.2.0"
 
 ThisBuild / scalaVersion := sys.props.getOrElse("consumer.scala", "3.3.7")
 // Many service builds compile with -release 11 unless they say otherwise.
@@ -26,6 +27,15 @@ lazy val service = (project in file("service"))
   // A service may test its views with MUnit as well, beside ScalaTest.
   .settings(
     libraryDependencies += "io.github.frikit" %% "twirl-spec-munit" % twirlSpecVersion % Test
+  )
+  // A service may generate the data its views render, as random-data-generator does here: a
+  // seed per test, printed with a replay command when the test fails.
+  .settings(
+    libraryDependencies ++= Seq(
+      "io.github.frikit" %% "random-data-generator-scala" % randomDataGeneratorVersion % Test,
+      "io.github.frikit" %% "random-data-generator-scalatest" % randomDataGeneratorVersion % Test,
+      "io.github.frikit" %% "random-data-generator-munit" % randomDataGeneratorVersion % Test
+    )
   )
 
 /** A Play application built without the filters, and so without

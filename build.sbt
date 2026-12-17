@@ -50,7 +50,7 @@ lazy val testSummary =
 lazy val checkPoms =
   taskKey[Unit]("Hold the POMs makePom wrote to the dependency decisions")
 
-lazy val commonSettings = Seq(
+lazy val commonSettings = PomWithoutTests.settings ++ Seq(
   licenceHeader,
   // Play and Twirl sit on the oldest 3.0.x on purpose, and Scala on the LTS
   // line, so dependencyUpdates should not keep proposing the newest of each.
@@ -153,7 +153,7 @@ lazy val core = Project("twirl-spec-core", file("core"))
   .settings(commonSettings)
   .settings(CodeCoverageSettings())
   .settings(
-    libraryDependencies ++= LibDependencies.core,
+    libraryDependencies ++= LibDependencies.core ++ LibDependencies.coreTests,
     description := "Page model, expectation DSL and ScalaTest matchers for testing Twirl views.",
     // The twirl-api this module depends on is the one Play 3.0.0 ships, so the
     // POM asks a consumer for nothing newer than their own Play already brings.

@@ -325,3 +325,89 @@ minor version, which says so in the changelog.
 `checkPage(page, Seq(...))` runs expectations and returns a `CheckReport`
 with `passed`, `errors`, `warnings` and `message`, for a spec that wants to
 report rather than fail, or to assert on the result itself.
+
+## Generated data
+
+A spec need not render one fixed name.
+[random-data-generator](https://github.com/frikit/random-data-generator-scala)
+makes a case class from its field names, so a `fullName` is a person's full
+name, and its ScalaTest and MUnit mixins give each test its own seed. A test
+that fails prints that seed with the command that replays it. It is a separate
+library, added beside twirl-spec:
+
+```scala
+libraryDependencies ++= Seq(
+  "io.github.frikit" %% "random-data-generator-scala" % "0.2.0" % Test,
+  "io.github.frikit" %% "random-data-generator-scalatest" % "0.2.0" % Test // or -munit
+)
+```
+
+The data the pages take is declared once, at the top level or in an object,
+where the generator can build it:
+
+<!-- compiled: consumer/service/test/views/Generated.scala -->
+```scala
+package views
+
+/** What a user types into the service's pages, for random-data-generator to make: `rdg[Applicant]` reads the field
+  * name, so `fullName` is a person's full name. Generated classes live at the top level or in an object, where the
+  * generator can build them.
+  */
+object Generated {
+
+  final case class Applicant(fullName: String)
+}
+```
+
+A spec mixes in `RdgSuite`, and each `rdg[A]` draws from the running test's
+session:
+
+<!-- compiled: consumer/service/test/views/NameViewRedisplaySpec.scala -->
+```scala
+package views
+
+import io.github.frikit.rdg.scaladsl.*
+import io.github.frikit.rdg.scalatest.RdgSuite
+import io.github.frikit.twirlspec.TwirlSpec
+import org.scalatest.matchers.must.Matchers
+import org.scalatest.wordspec.AnyWordSpec
+import play.api.data.Form
+import play.api.data.Forms.{single, text}
+import views.Generated.Applicant
+
+/** The name page shown again with what the user entered, for names that
+  * random-data-generator makes: each test draws from its own seeded session,
+  * and a failing test prints its seed with the command that replays it.
+  */
+class NameViewRedisplaySpec extends AnyWordSpec with Matchers with TwirlSpec with RdgSuite {
+
+  private val view = inject[views.html.NameView]
+  private val form: Form[String] = Form(single("value" -> text))
+
+  "the name page shown again" should {
+
+    "keep the name the user entered" in {
+      val name = rdg[Applicant].fullName
+
+      render(view(form.bind(Map("value" -> name)))) must display(
+        textInput("value").labelled("name.heading").withValue(name)
+      )
+    }
+
+    "keep each of several names as it was entered" in {
+      rdgList[Applicant](5).map(_.fullName).foreach { name =>
+        renderPage(view(form.bind(Map("value" -> name)))).css("input#value").attrs("value") mustBe List(name)
+      }
+    }
+  }
+}
+```
+
+An MUnit suite extends `TwirlSuite with RdgSuite`, from
+`io.github.frikit.rdg.munitsupport`, and asserts with `assertDisplays` in the
+same way. `rdgList` makes several values at once, as the second test does. To
+pin a test to one seed while fixing it, override `rdgSeed` with `Some(seed)`,
+the seed the failure printed. A primitive type argument is declared boxed, as
+`Option[java.lang.Boolean]` rather than `Option[Boolean]`, because Scala records
+the primitive as `Object` in the class file and the generator would not know
+what to make.

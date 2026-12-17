@@ -44,7 +44,9 @@ at 3.0.0, the oldest supported, so a service's own Play is used; because
 `Provided` is not transitive, every module declares it. ScalaTest is a compile
 dependency of every module. MUnit belongs to `munit` alone: nothing depends on
 that module, so a ScalaTest project never gets MUnit, and `checkPoms` enforces
-it.
+it. random-data-generator is a test dependency of `core` alone, for
+`GeneratedViewsSpec`; `project/PomWithoutTests.scala` leaves test dependencies
+out of every POM.
 
 ## core
 
@@ -234,7 +236,9 @@ Modules depend on `core`'s tests (`test->test`) for the shared fixtures:
   Welsh;
 - `core/src/test/resources`: `application.conf`, `messages`, `messages.cy`, and
   `captured/govuk-components-*.html`, real play-frontend-hmrc output;
-- `core/src/test/twirl/testviews/`: Twirl views compiled for the tests.
+- `core/src/test/twirl/testviews/`: Twirl views compiled for the tests;
+  `GeneratedViewsSpec` renders each one that takes data with values
+  random-data-generator makes, a seed per test.
 
 The documentation is tested too, in `all/src/test`:
 

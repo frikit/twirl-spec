@@ -14,7 +14,7 @@
     @helper.CSRF.formField
     <div class="govuk-form-group">
       <label class="govuk-label" for="value">@messages("name.heading")</label>
-      <input class="govuk-input" id="value" name="value" type="text" autocomplete="name">
+      <input class="govuk-input" id="value" name="value" type="text" autocomplete="name"@for(name <- form("value").value) { value="@name"}>
     </div>
     <button type="submit" class="govuk-button" data-module="govuk-button">@messages("site.continue")</button>
   }
