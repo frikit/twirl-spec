@@ -33,6 +33,11 @@ jobs:
       - name: Check the release plan
         run: .github/scripts/test-release-plan.sh
 
+      # What merging this would release has to be the changelog's newest
+      # section, checked here rather than only in release.yml after the merge.
+      - name: Check the changelog describes what a merge would release
+        run: .github/scripts/check-changelog.sh
+
       # The public API is stable within a major version, so every module has to
       # stay binary compatible with the last release, unless the release this
       # change would make is a major: the same plan release.yml publishes by.
@@ -75,8 +80,22 @@ jobs:
       # jsoup's Web query mode reads some selectors differently and becomes its
       # default in 1.25.1, so the rules have to read a page alike in both modes.
       # Tests are not forked, so the property reaches them.
+      # The first run's JUnit XML is uploaded above; it goes, so the reports
+      # below are this run's alone.
       - name: Test in jsoup's Web query mode
-        run: sbt -Djsoup.queryMode=web test
+        id: web
+        run: |
+          rm -rf */target/test-reports
+          sbt -Djsoup.queryMode=web test
+
+      # A failure only Web mode meets keeps its reports here.
+      - name: Upload the Web query mode's test reports
+        if: always() && steps.web.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports-web-mode
+          path: '*/target/test-reports'
+          if-no-files-found: warn
 
   # The library as a service gets it: the POMs a release would publish, and a
   # Play application's view specs built against the artifacts, on the Scala,

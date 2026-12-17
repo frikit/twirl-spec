@@ -261,16 +261,25 @@ snippets.
   that runs the format and header checks and the tests.
 - `project/CheckPoms.scala` (`sbt checkPoms`): ten POMs, Play `provided` at
   3.0.0, Scala on 3.3, no test dependencies, MUnit only in `twirl-spec-munit`.
-- `.github/workflows/ci.yml`: format and headers, release-plan tests, MiMa
-  (skipped for a planned major), coverage, the test summary, a run with jsoup's
-  Web query mode, and the consumer matrix.
+- `.github/workflows/ci.yml`: format and headers, the release-script tests,
+  `check-changelog.sh`, MiMa (skipped for a planned major), coverage, the test
+  summary with each module's coverage counts, a run with jsoup's Web query
+  mode, and the consumer matrix.
 - `.github/workflows/release.yml`: on every push to `main`, runs CI, then
   `.github/scripts/release-plan.sh` decides the version from tags and commit
-  subjects (`#minor`, `#major`, `[skip release]`), checks the changelog names
-  it, publishes to Maven Central, pushes the tag and creates the GitHub
-  Release.
+  subjects (`#minor`, `#major`, `[skip release]`), `check-changelog.sh` checks
+  the changelog names it, and it publishes to Maven Central, pushes the tag and
+  creates the GitHub Release.
+- `.github/workflows/verify-release.yml`: after a release,
+  `.github/scripts/verify-release.sh` checks every module's files, signatures
+  and POM metadata on Maven Central, and lists what changed in each jar since
+  the release before.
 - `.github/workflows/docs.yml`: after a release, builds the Jekyll site from
-  the newest tag and the Scaladoc of every module (`sbt unidoc`) under `/api`.
+  the newest tag and the Scaladoc of every module (`sbt unidoc`) under `/api`,
+  and checks the built and the live site name that release.
+- `.github/scripts/prepare-release.sh`: the changelog section, its links and
+  every install line for the next release; `test-release-plan.sh` tests it with
+  `release-plan.sh` and `check-changelog.sh`.
 
 ## Where to start for common changes
 

@@ -38,6 +38,8 @@ jobs:
     # succeeds.
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,6 +51,7 @@ jobs:
       # release, such as v2.6.0-rc1, or a v9.0.0 on another branch, is not
       # taken for one.
       - name: Check out the newest release
+        id: release
         run: |
           set -euo pipefail
           last="$(.github/scripts/release-plan.sh | sed -n 's/^last=//p')"
@@ -58,6 +61,7 @@ jobs:
           fi
           git checkout --quiet --detach "$last"
           echo "::notice::Building the site for $last."
+          echo "version=${last#v}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
@@ -88,6 +92,18 @@ jobs:
           cp -R target/scala-*/unidoc/. _site/api/
           test -f _site/api/index.html
 
+      # The site has to be the release's: its install lines and the Scaladoc
+      # header both name the version being documented.
+      - name: Check the site documents the release
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          grep -F "\"$VERSION\"" _site/docs/getting-started.html > /dev/null ||
+            { echo "::error::the built getting-started guide does not install $VERSION"; exit 1; }
+          grep -F "class=\"projectVersion\">$VERSION<" _site/api/index.html > /dev/null ||
+            { echo "::error::the built API documentation is not for $VERSION"; exit 1; }
+
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ./_site
@@ -104,3 +120,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      # Pages serves with a ten-minute cache, so the new site can take that
+      # long to show; a deployment that never shows fails here.
+      - name: Check the live site shows the release
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -uo pipefail
+          site="${SITE%/}"
+          for attempt in $(seq 1 20); do
+            guide="$(curl -fsS "$site/docs/getting-started.html?v=$VERSION" || true)"
+            api="$(curl -fsS "$site/api/index.html?v=$VERSION" || true)"
+            if grep -F "\"$VERSION\"" <<< "$guide" > /dev/null &&
+               grep -F "class=\"projectVersion\">$VERSION<" <<< "$api" > /dev/null; then
+              echo "::notice::$site shows $VERSION."
+              exit 0
+            fi
+            echo "the live site does not show $VERSION yet ($attempt)"
+            sleep 45
+          done
+          echo "::error::$site still does not show $VERSION after 15 minutes"
+          exit 1

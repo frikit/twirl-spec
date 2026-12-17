@@ -71,21 +71,28 @@ build and POMs; check its results before merging.
    from Git tags through sbt-dynver, not a version field to edit in `build.sbt`.
    The default bump is patch; `#minor` and `#major` in commit subjects change it.
    Merge commits are ignored, so preserve the intended subjects when merging.
-2. Add a dated changelog section for the planned version and update all installation
-   lines. Check `.github/scripts/release-plan.sh` after committing: `next` must name
-   that version and `skip` must be `false` when a release is intended.
+2. Run `.github/scripts/prepare-release.sh [--minor | --major] "What changed."`.
+   It writes the dated changelog section and comparison links for the planned
+   version and moves every installation line to it; extend the section by hand
+   when one entry is not enough, and commit with the subject it prints, which
+   carries any `#minor` or `#major` marker. `.github/scripts/check-changelog.sh`
+   then has to pass; CI runs it on the PR.
 3. Commit on a branch, push, open a PR to `main`, inspect its complete diff and wait
    for CI. Merge only after the required checks pass. Do not include unrelated work.
 4. Watch the `Release` workflow on the resulting `main` commit. It verifies, publishes
    all ten modules to Maven Central, pushes the tag and creates the GitHub Release.
    Let the workflow create the tag; do not tag or publish the same version manually.
-5. Verify all ten `io.github.frikit:twirl-spec-<module>_3` coordinates on Maven Central:
-   `core`, `wcag`, `govuk`, `quality`, `messages`, `i18n`, `aria`, `html`, `all` and `munit`.
-   Check the exact version's POM, main jar, sources, javadoc and signatures, as well
-   as the GitHub release tag and notes. The root aggregate is not published.
-6. Wait for `Docs`, which runs after a successful `Release` and builds from the newest
-   release tag. Verify the live guides and `/api/` version before calling the cycle
-   complete. Remove the merged remote branch and report the PR and release links.
+5. Watch `Verify release`, which runs after a successful `Release`. It runs
+   `.github/scripts/verify-release.sh` on the new tag: every module's POM, main jar,
+   sources and javadoc on Maven Central, signed by the release key, with matching
+   checksums, Central's POM metadata and Java 17 classes; it lists what changed in
+   each jar since the previous release, and checks the GitHub Release is published.
+   Read that list: a release that changes no code should change no class. The root
+   aggregate is not published. Run the script by hand for any version from 3.2.0.
+6. Wait for `Docs`, which runs after a successful `Release`, builds from the newest
+   release tag, and fails unless the built and then the live guides and `/api/`
+   show that version. Remove the merged remote branch and report the PR and
+   release links.
 
 The website changes only with a release. `[skip release]` is appropriate for work
 that can wait for the next release, but not when the user asks to publish corrected

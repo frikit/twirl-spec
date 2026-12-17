@@ -175,7 +175,8 @@ the Twirl entry points in `twirl-spec-quality`; language parity in
 them in `twirl-spec-all`. The renames a service built against a 0.x snapshot
 would meet are listed in [the adoption guide](docs/adopting.md).
 
-[Unreleased]: https://github.com/frikit/twirl-spec/compare/v3.4.0...HEAD
+[Unreleased]: https://github.com/frikit/twirl-spec/compare/v3.4.1...HEAD
+[3.4.1]: https://github.com/frikit/twirl-spec/compare/v3.4.0...v3.4.1
 [3.4.0]: https://github.com/frikit/twirl-spec/compare/v3.3.2...v3.4.0
 [3.3.2]: https://github.com/frikit/twirl-spec/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/frikit/twirl-spec/compare/v3.3.0...v3.3.1

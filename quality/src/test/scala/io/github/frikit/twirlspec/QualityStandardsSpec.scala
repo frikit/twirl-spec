@@ -218,9 +218,7 @@ class QualityStandardsSpec extends AnyWordSpec with Matchers with TwirlSpec {
       )
       PerformanceStandards.allExcept("images-have-dimensions").map(_.id) must
         not contain "images-have-dimensions"
-      MetadataStandards.expectation().description must include(
-        "12".take(0) + "rules"
-      )
+      MetadataStandards.expectation().description mustBe "standards (4 rules)"
     }
 
     "leave alone the head scripts a caller exempts, and only those" in {
