@@ -10,6 +10,22 @@ release, and each one has a GitHub Release whose notes are its section here. Eve
 recorded in full; earlier lines are kept to one entry each, so the file stays
 readable.
 
+## [3.4.1] - 2026-12-17
+
+### Added
+
+- *Writing view specs* has a section on generated data: a view spec that
+  renders values random-data-generator makes, each test on its own seed, which
+  a failing test prints with the command that replays it. The consumer build's
+  specs show it from ScalaTest and from MUnit.
+
+### Changed
+
+- The core's tests render every test view that takes data with generated
+  values. random-data-generator is a test dependency of the build alone: the
+  POMs leave test dependencies out and are the same as 3.4.0's. The library's
+  code and dependencies are those of 3.4.0.
+
 ## [3.4.0] - 2026-12-15
 
 ### Changed
