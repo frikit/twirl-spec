@@ -68,8 +68,11 @@ object TestSummary {
     val errors = rows.map(_._4).sum
     val skipped = rows.map(_._5).sum
     val bad = failed + errors
+    // No reports means the tests never ran, usually because compiling failed:
+    // that is not a pass of nothing.
     val head =
-      if (bad > 0) s"✗ $bad of $tests tests failed"
+      if (tests == 0) "✗ no test results: the tests did not run"
+      else if (bad > 0) s"✗ $bad of $tests tests failed"
       else s"✓ ${tests - skipped} tests passed"
     val lines =
       List(
@@ -83,7 +86,7 @@ object TestSummary {
         } ++
         List(
           s"| **all modules** | **$tests** | **$failed** | **$errors** | **$skipped** | **${seconds(rows.map(_._6).sum)}** |"
-        ) ++ {
+        ) ++ coverage(modules) ++ {
           val all = failures.result()
           if (all.isEmpty) Nil
           else
@@ -112,6 +115,36 @@ object TestSummary {
         )
       case None => log.info(text)
     }
+    if (tests == 0) sys.error("no test results to summarise")
+  }
+
+  /** Each module's statement and branch counts, from the scoverage report a
+    * coverage run writes. A compiler or plugin update that measures fewer
+    * statements shows here as a smaller count, though the rate stays at 100%.
+    */
+  private def coverage(modules: List[File]): List[String] = {
+    val rows = modules.flatMap { module =>
+      Option((module / "target").listFiles).toList.flatten
+        .filter(_.getName.startsWith("scala-"))
+        .map(_ / "scoverage-report" / "scoverage.xml")
+        .find(_.isFile)
+        .map { report =>
+          val root = XML.loadFile(report)
+          def count(key: String) = Try((root \@ key).toInt).getOrElse(0)
+          def rate(key: String) = Try((root \@ key).toDouble).getOrElse(0.0)
+          s"| ${module.getName} | ${count("statement-count")} | ${count("statements-invoked")} | " +
+            f"${rate("statement-rate")}%.2f%% | ${rate("branch-rate")}%.2f%% |"
+        }
+    }
+    if (rows.isEmpty) Nil
+    else
+      List(
+        "",
+        "### Coverage",
+        "",
+        "| Module | Statements | Invoked | Statement rate | Branch rate |",
+        "|---|---:|---:|---:|---:|"
+      ) ++ rows
   }
 
 }

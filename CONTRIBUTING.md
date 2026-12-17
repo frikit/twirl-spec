@@ -181,6 +181,31 @@ pull request's title. To see what a push would do:
 
 The first release, with no tag yet in the repository, is `v1.0.0`.
 
+Two scripts build on the plan. `prepare-release.sh` makes a release's routine
+edits: the dated changelog section, the changelog's comparison links, and the
+version in every install line of the README and the guides. It takes the
+section's entry, and `--minor` or `--major` for a release whose marker is not
+committed yet, and prints the commit subject to use. `check-changelog.sh` fails
+when merging would release a version the changelog's newest section does not
+describe; CI runs it on every pull request, and `release.yml` again before
+publishing.
+
+```sh
+.github/scripts/prepare-release.sh "The library is built with sbt 1.13.3."
+.github/scripts/check-changelog.sh
+```
+
+After a release, `verify-release.yml` runs `verify-release.sh` on the new tag:
+every module's files on Maven Central, their signatures and checksums, the POM
+metadata Central requires and the class-file version, then a list of what
+changed in each jar since the release before. It reads and never publishes, so
+it can be run on any version from 3.2.0, the first with all ten modules, by hand
+or from the Actions tab:
+
+```sh
+.github/scripts/verify-release.sh 3.4.1 --compare 3.4.0
+```
+
 `[skip release]` is for a change to the workflows, the build or the
 documentation that no user could depend on. A version on Maven Central can
 never be withdrawn or altered, so it is worth not spending one on a change that

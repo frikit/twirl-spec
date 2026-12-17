@@ -89,17 +89,11 @@ jobs:
       # The GitHub Release's notes are the changelog's section for the version,
       # and a forgotten #minor or #major would publish the wrong number for
       # good, so the newest section has to name the version being released.
+      # CI ran the same check on the pull request; --releasing holds a manual
+      # run to it too, which publishes even when every commit asks for no release.
       - name: Check the changelog names this version
         if: steps.guard.outputs.release == 'true'
-        env:
-          NEXT: ${{ steps.plan.outputs.next }}
-        run: |
-          set -euo pipefail
-          newest="$(grep -m1 -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md || true)"
-          if [ "$newest" != "## [${NEXT#v}]" ]; then
-            echo "::error::This release is ${NEXT#v}, but the changelog's newest section is '${newest:-none}'. Add a '## [${NEXT#v}] - date' section, or mark the commits #minor or #major."
-            exit 1
-          fi
+        run: .github/scripts/check-changelog.sh --releasing
 
       # sbt-ci-release wants the signing key base64-encoded; Gradle's
       # useInMemoryPgpKeys (as in krandom) wants it raw. Accept either, so the
@@ -192,7 +186,11 @@ jobs:
           RELEASE_TAG: ${{ steps.guard.outputs.tagged || steps.plan.outputs.next }}
         run: |
           set -euo pipefail
-          previous="$(git describe --tags --abbrev=0 --match 'v*' "$RELEASE_TAG^" 2>/dev/null || true)"
+          # The release before this one, by the rule release-plan.sh keeps: a
+          # vX.Y.Z tag, never a pre-release. The list is read whole, so a grep
+          # stopping early cannot fail the step under pipefail.
+          tags="$(git tag --merged "$RELEASE_TAG^" --sort=-version:refname --list 'v*' 2>/dev/null || true)"
+          previous="$(grep -m1 -E '^v[0-9]+\.[0-9]+\.[0-9]+$' <<< "$tags" || true)"
 
           # The notes are the changelog's section for this version when it has
           # one. GitHub's generated notes list pull requests, and a push straight

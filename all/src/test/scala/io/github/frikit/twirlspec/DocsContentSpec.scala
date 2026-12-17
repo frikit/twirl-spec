@@ -56,26 +56,61 @@ class DocsContentSpec extends AnyWordSpec with Matchers {
       .map(f => s"docs/${f.getName}")
       .sorted
 
-  private val newest: String =
+  private val sections: List[String] =
     """(?m)^## \[(\d+\.\d+\.\d+)\]""".r
-      .findFirstMatchIn(read("CHANGELOG.md"))
+      .findAllMatchIn(read("CHANGELOG.md"))
       .map(_.group(1))
-      .getOrElse(fail("the changelog has no released section"))
+      .toList
+
+  private val newest: String =
+    sections.headOption.getOrElse(fail("the changelog has no released section"))
+
+  /** Every published module, each of which a guide shows how to install. */
+  private val modules = Set(
+    "core",
+    "wcag",
+    "govuk",
+    "quality",
+    "messages",
+    "i18n",
+    "aria",
+    "html",
+    "all",
+    "munit"
+  ).map(m => s"twirl-spec-$m")
 
   "the install lines" should {
 
     "name the version the changelog is releasing" in {
       val install =
-        """"io\.github\.frikit" %% "twirl-spec[a-z-]*"\s*% "([^"]+)"""".r
+        """"io\.github\.frikit" %% "(twirl-spec-[a-z0-9-]+)"\s*% "([^"]+)"""".r
       val found = pages.flatMap(page =>
-        install.findAllMatchIn(read(page)).map(m => s"$page: ${m.group(1)}")
+        install
+          .findAllMatchIn(read(page))
+          .map(m => (page, m.group(1), m.group(2)))
       )
-      found must not be empty
-      found.filterNot(_.endsWith(s": $newest")) mustBe empty
+      found.map(_._2).toSet mustBe modules
+      found.collect {
+        case (page, module, version) if version != newest =>
+          s"$page: $module $version"
+      } mustBe empty
     }
 
     "be backed by a compatibility table for the same major line" in {
       read("README.md") must include(s"| ${newest.takeWhile(_ != '.')}.x | ")
+    }
+  }
+
+  "the changelog's comparison links" should {
+
+    "start Unreleased at the newest release and link that release to the one before" in {
+      val compare = "https://github.com/frikit/twirl-spec/compare"
+      val lines = read("CHANGELOG.md").linesIterator.toList
+      def link(name: String) = lines.filter(_.startsWith(s"[$name]: "))
+      link("Unreleased") mustBe List(s"[Unreleased]: $compare/v$newest...HEAD")
+      sections.drop(1).headOption.foreach { previous =>
+        link(newest) mustBe List(s"[$newest]: $compare/v$previous...v$newest")
+      }
     }
   }
 
