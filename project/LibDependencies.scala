@@ -52,4 +52,14 @@ object LibDependencies {
   val munit: Seq[ModuleID] = shared ++ Seq("org.scalameta" %% "munit" % "1.3.6")
   val messages: Seq[ModuleID] = shared
 
+  private val randomDataGeneratorVersion = "0.2.0"
+
+  /** random-data-generator, which the core's tests render the test views with.
+    * Only the tests use it, and `PomWithoutTests` keeps it out of the POM.
+    */
+  val coreTests: Seq[ModuleID] = Seq(
+    "io.github.frikit" %% "random-data-generator-scala" % randomDataGeneratorVersion % Test,
+    "io.github.frikit" %% "random-data-generator-scalatest" % randomDataGeneratorVersion % Test
+  )
+
 }
