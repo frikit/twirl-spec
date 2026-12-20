@@ -10,6 +10,13 @@ release, and each one has a GitHub Release whose notes are its section here. Eve
 recorded in full; earlier lines are kept to one entry each, so the file stays
 readable.
 
+## [3.5.1] - 2026-12-20
+
+### Changed
+
+- The build uses `sbt/setup-sbt` 1.6.1 and `actions/upload-pages-artifact`
+  5.0.1. The library's code and dependencies are those of 3.5.0.
+
 ## [3.5.0] - 2026-12-18
 
 ### Changed
@@ -190,7 +197,8 @@ the Twirl entry points in `twirl-spec-quality`; language parity in
 them in `twirl-spec-all`. The renames a service built against a 0.x snapshot
 would meet are listed in [the adoption guide](docs/adopting.md).
 
-[Unreleased]: https://github.com/frikit/twirl-spec/compare/v3.5.0...HEAD
+[Unreleased]: https://github.com/frikit/twirl-spec/compare/v3.5.1...HEAD
+[3.5.1]: https://github.com/frikit/twirl-spec/compare/v3.5.0...v3.5.1
 [3.5.0]: https://github.com/frikit/twirl-spec/compare/v3.4.2...v3.5.0
 [3.4.2]: https://github.com/frikit/twirl-spec/compare/v3.4.1...v3.4.2
 [3.4.1]: https://github.com/frikit/twirl-spec/compare/v3.4.0...v3.4.1
