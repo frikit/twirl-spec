@@ -10,6 +10,15 @@ release, and each one has a GitHub Release whose notes are its section here. Eve
 recorded in full; earlier lines are kept to one entry each, so the file stays
 readable.
 
+## [3.6.0] - 2026-12-27
+
+### Changed
+
+- Starts the 3.6 line on the code of 3.5.2, as a stable release: the library
+  covers what it set out to, and releases will be less frequent from here.
+  Nothing a service depends on has changed: the API, behaviour and dependencies
+  are those of 3.5.2.
+
 ## [3.5.2] - 2026-12-22
 
 ### Changed
@@ -205,7 +214,8 @@ the Twirl entry points in `twirl-spec-quality`; language parity in
 them in `twirl-spec-all`. The renames a service built against a 0.x snapshot
 would meet are listed in [the adoption guide](docs/adopting.md).
 
-[Unreleased]: https://github.com/frikit/twirl-spec/compare/v3.5.2...HEAD
+[Unreleased]: https://github.com/frikit/twirl-spec/compare/v3.6.0...HEAD
+[3.6.0]: https://github.com/frikit/twirl-spec/compare/v3.5.2...v3.6.0
 [3.5.2]: https://github.com/frikit/twirl-spec/compare/v3.5.1...v3.5.2
 [3.5.1]: https://github.com/frikit/twirl-spec/compare/v3.5.0...v3.5.1
 [3.5.0]: https://github.com/frikit/twirl-spec/compare/v3.4.2...v3.5.0
