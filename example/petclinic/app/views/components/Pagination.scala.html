@@ -1,0 +1,25 @@
+@this()
+
+@(page: PageOf[?])(link: Int => Call)(implicit messages: Messages)
+
+@if(page.pages > 1) {
+<nav class="govuk-pagination" aria-label="@messages("pagination.label")">
+  @for(number <- page.previous) {
+  <div class="govuk-pagination__prev">
+    <a class="govuk-link govuk-pagination__link" href="@link(number)" rel="prev"><span class="govuk-pagination__link-title">@messages("pagination.previous")</span></a>
+  </div>
+  }
+  <ul class="govuk-pagination__list">
+    @for(number <- 1 to page.pages) {
+    <li class="govuk-pagination__item@if(number == page.number) { govuk-pagination__item--current}">
+      <a class="govuk-link govuk-pagination__link" href="@link(number)" aria-label="@messages("pagination.page", number)"@if(number == page.number) { aria-current="page"}>@number</a>
+    </li>
+    }
+  </ul>
+  @for(number <- page.next) {
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="@link(number)" rel="next"><span class="govuk-pagination__link-title">@messages("pagination.next")</span></a>
+  </div>
+  }
+</nav>
+}

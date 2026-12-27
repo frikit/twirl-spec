@@ -18,16 +18,23 @@ in `<module>/src/main/mima-filters/<last version>.backwards.excludes` with the
 reasoning written above the filter. A file for a version stops applying once
 the next release is made.
 
-`consumer/` is a separate build: two Play applications whose view specs run
-against the library as a service gets it. CI runs it on the combinations in
+`example/` is a separate build of three Play applications whose specs run against
+the library as a service gets it: `petclinic`, a whole service to read;
+`service`, one view tested with ScalaTest and MUnit, which the guides quote; and
+`nofilters`, a service without Play's filters. CI runs it on the combinations in
 `.github/workflows/ci.yml`: a row pinned to the Scala, `-release` and Play of
 a service today, and a row on the newest Scala whose Play is the default in
-`consumer/project/plugins.sbt`, which Scala Steward keeps current. Locally:
+`example/project/plugins.sbt`, which Scala Steward keeps current. Locally:
 
 ```sh
-sbt 'set ThisBuild / version := "0.0.0-CONSUMER"' publishLocal makePom checkPoms
-cd consumer && sbt test
+sbt 'set ThisBuild / version := "0.0.0-EXAMPLE"' publishLocal makePom checkPoms
+cd example && sbt test
+sbt clean coverage petclinic/test petclinic/coverageReport
 ```
+
+The last line fails if anything petclinic's own code does, its views included, is
+not run by a test. `clean` matters: scoverage counts only the files compiled in
+that run, so without it the report can say 100% of a few files.
 
 An unused import is a compile error, through `-Wunused:imports` and `-Wconf`
 in `build.sbt`. The Twirl test fixtures therefore declare exactly the imports
@@ -97,7 +104,7 @@ token with contents and pull-requests write access, stored as the
 by hand: `gh workflow run ci.yml --ref <branch>`.
 
 `.scala-steward.conf` holds Steward to the deliberate pins: Scala to 3.3, sbt to
-1.x, and Play and twirl-api left alone. It also reads the `consumer/` build,
+1.x, and Play and twirl-api left alone. It also reads the `example/` build,
 where it leaves twirl-spec itself alone, because that build has to test what
 CI has just published locally rather than a release from Central. It edits
 only the builds, never the workflows: a version in `ci.yml` is a pin, and a
@@ -152,7 +159,7 @@ javadoc jar; this is the copy a reader can browse.
 ## Releasing
 
 Every push to `main` is a release, unless nothing in it needs one.
-`release.yml` runs the same checks as a pull request, the consumer build and
+`release.yml` runs the same checks as a pull request, the example build and
 the binary compatibility check among them, and, if they pass, tags the commit
 with the next version, publishes every module to Maven Central through the
 Sonatype Central Portal, and only then pushes the tag and creates a GitHub

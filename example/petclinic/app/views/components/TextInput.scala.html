@@ -1,0 +1,16 @@
+@import play.api.data.Field
+@import views.ViewHelpers.describedBy
+
+@this(fieldError: components.FieldError)
+
+@* The details are never the user's own, so the browser is asked not to offer theirs. *@
+@(field: Field, label: String, hint: Option[String] = None, inputType: String = "text", width: String = "govuk-!-width-two-thirds")(implicit messages: Messages)
+
+<div class="govuk-form-group@if(field.hasErrors) { govuk-form-group--error}">
+  <label class="govuk-label" for="@field.name">@messages(label)</label>
+  @for(text <- hint) {
+  <div id="@{field.name}-hint" class="govuk-hint">@messages(text)</div>
+  }
+  @fieldError(field)
+  <input class="govuk-input @width@if(field.hasErrors) { govuk-input--error}" id="@field.name" name="@field.name" type="@inputType" value="@field.value" autocomplete="off"@for(ids <- describedBy(field, hint)) { aria-describedby="@ids"}>
+</div>

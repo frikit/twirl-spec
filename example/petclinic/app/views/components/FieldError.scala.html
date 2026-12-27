@@ -1,0 +1,10 @@
+@import play.api.data.Field
+@import views.ViewHelpers.errorText
+
+@this()
+
+@(field: Field)(implicit messages: Messages)
+
+@for(error <- field.error) {
+<p id="@{field.name}-error" class="govuk-error-message"><span class="govuk-visually-hidden">@messages("error.browser.title.prefix")</span> @errorText(error)</p>
+}

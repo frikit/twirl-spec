@@ -345,7 +345,7 @@ libraryDependencies ++= Seq(
 The data the pages take is declared once, at the top level or in an object,
 where the generator can build it:
 
-<!-- compiled: consumer/service/test/views/Generated.scala -->
+<!-- compiled: example/service/test/views/Generated.scala -->
 ```scala
 package views
 
@@ -362,7 +362,7 @@ object Generated {
 A spec mixes in `RdgSuite`, and each `rdg[A]` draws from the running test's
 session:
 
-<!-- compiled: consumer/service/test/views/NameViewRedisplaySpec.scala -->
+<!-- compiled: example/service/test/views/NameViewRedisplaySpec.scala -->
 ```scala
 package views
 

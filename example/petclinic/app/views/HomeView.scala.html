@@ -1,0 +1,13 @@
+@this(layout: Layout)
+
+@()(implicit request: RequestHeader, messages: Messages)
+
+@layout(title = messages("home.title")) {
+  <h1 class="govuk-heading-xl">@messages("home.heading")</h1>
+  <p class="govuk-body-l">@messages("home.intro")</p>
+  <ul class="govuk-list govuk-list--spaced">
+    <li><a class="govuk-link" href="@routes.OwnerController.find">@messages("home.findOwner")</a></li>
+    <li><a class="govuk-link" href="@routes.OwnerController.newOwner">@messages("home.registerOwner")</a></li>
+    <li><a class="govuk-link" href="@routes.VetController.list()">@messages("home.vets")</a></li>
+  </ul>
+}

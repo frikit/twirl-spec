@@ -214,6 +214,9 @@ spec base if the view takes it implicitly.
 
 ## Where next
 
+- [`example/petclinic`](https://github.com/frikit/twirl-spec/tree/main/example/petclinic)
+  for a whole service to read: forms, a database, two languages, and a spec
+  for every view.
 - [Writing view specs](writing-view-specs.md) for every expectation the DSL
   offers, control by control.
 - [Rules and standards](rules-and-standards.md) for what the traits check and

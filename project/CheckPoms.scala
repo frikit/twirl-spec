@@ -22,7 +22,7 @@ import scala.xml.{Elem, XML}
   * `makePom`, for the version the POMs were made for:
   *
   * {{{
-  * sbt 'set ThisBuild / version := "0.0.0-CONSUMER"' publishLocal makePom checkPoms
+  * sbt 'set ThisBuild / version := "0.0.0-EXAMPLE"' publishLocal makePom checkPoms
   * }}}
   *
   * Each module's POM must ask a consumer for Play as `provided`, so the library

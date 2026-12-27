@@ -97,18 +97,18 @@ jobs:
           path: '*/target/test-reports'
           if-no-files-found: warn
 
-  # The library as a service gets it: the POMs a release would publish, and a
-  # Play application's view specs built against the artifacts, on the Scala,
+  # The library as a service gets it: the POMs a release would publish, and the
+  # specs of the example Play services built against the artifacts, on the Scala,
   # -release and Play of a service today and of the newest. The newest Play is
-  # the one consumer/project/plugins.sbt declares, which Scala Steward keeps
+  # the one example/project/plugins.sbt declares, which Scala Steward keeps
   # current; the row for a service today is pinned here on purpose.
-  consumer:
+  example:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { scala: 3.3.7, release: '11', play: 3.0.10 }
+          - { scala: 3.3.7, release: '11', play: 3.0.10, coverage: true }
           - { scala: 3.9.0, release: '21' }
           # The floor: the oldest Java, Scala and Play the library supports,
           # with the library itself built on that Java.
@@ -128,12 +128,22 @@ jobs:
 
       # checkPoms holds the POMs makePom wrote to the dependency decisions.
       - name: Publish the library locally, and check its POMs
-        run: sbt 'set ThisBuild / version := "0.0.0-CONSUMER"' publishLocal makePom checkPoms
+        run: sbt 'set ThisBuild / version := "0.0.0-EXAMPLE"' publishLocal makePom checkPoms
 
-      - name: Run a service's view specs against it
-        working-directory: consumer
+      - name: Run the example services' specs against it
+        working-directory: example
         run: >-
-          sbt -Dconsumer.scala=${{ matrix.scala }}
-          -Dconsumer.release=${{ matrix.release }}
-          ${{ matrix.play && format('-Dconsumer.play={0}', matrix.play) || '' }}
+          sbt -Dexample.scala=${{ matrix.scala }}
+          -Dexample.release=${{ matrix.release }}
+          ${{ matrix.play && format('-Dexample.play={0}', matrix.play) || '' }}
           test
+
+      # `clean`, since scoverage counts only what is compiled with it on.
+      - name: Hold the example to 100% coverage, its views included
+        if: matrix.coverage
+        working-directory: example
+        run: >-
+          sbt -Dexample.scala=${{ matrix.scala }}
+          -Dexample.release=${{ matrix.release }}
+          -Dexample.play=${{ matrix.play }}
+          clean coverage petclinic/test petclinic/coverageReport

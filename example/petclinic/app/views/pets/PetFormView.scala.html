@@ -1,0 +1,17 @@
+@this(layout: Layout, errorSummary: components.ErrorSummary, textInput: components.TextInput, dateInput: components.DateInput, radios: components.Radios, submitButton: components.SubmitButton)
+
+@* Adds a pet to an owner, or changes one: `journey` is `addPet` or `editPet`, and names its messages. *@
+@(form: Form[PetDetails], journey: String, owner: Owner, action: Call)(implicit request: RequestHeader, messages: Messages)
+
+@layout(title = messages(s"$journey.title"), hasErrors = form.hasErrors, back = Some(routes.OwnerController.show(owner.id))) {
+  @errorSummary(form, controls = Map("birthDate" -> "birthDate.day"))
+  <span class="govuk-caption-l">@owner.details.fullName</span>
+  <h1 class="govuk-heading-l">@messages(s"$journey.heading")</h1>
+  @helper.form(action = action, Symbol("novalidate") -> "novalidate") {
+    @helper.CSRF.formField
+    @textInput(form("name"), label = "name")
+    @dateInput(form("birthDate"), legend = "birthDate", hint = "birthDate.hint")
+    @radios(form("petType"), legend = "petType", options = PetType.values.toSeq.map(t => t.code -> s"petType.${t.code}"))
+    @submitButton(s"$journey.submit")
+  }
+}

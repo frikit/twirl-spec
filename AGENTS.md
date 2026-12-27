@@ -40,7 +40,7 @@ at https://frikit.github.io/twirl-spec/docs/agents.html.
   Documentation list and an entry in `llms.txt`, whose links are absolute URLs to
   the built `.html` pages. Keep literal versions out of `llms.txt`; no spec checks it.
 - Code in a guide is a `<!-- compiled: path -->` snippet of a file the build compiles,
-  under `all/src/test/scala/snippets/` or in `consumer/`, wherever it can be.
+  under `all/src/test/scala/snippets/` or in `example/`, wherever it can be.
 - When the code changes what `ARCHITECTURE.md` describes, update it in the same change.
 
 ## Validation
@@ -62,7 +62,7 @@ sbt coverage test coverageOff coverageReport
 For an intentional major API break, follow CI's release-plan-based MiMa exemption.
 
 The pre-push hook also checks formatting, headers and tests. Do not lower coverage
-gates or disable tests to make a release pass. CI additionally exercises the consumer
+gates or disable tests to make a release pass. CI additionally exercises the example
 build and POMs; check its results before merging.
 
 ## Full release cycle

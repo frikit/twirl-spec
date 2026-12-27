@@ -1,0 +1,23 @@
+GET   /                                          controllers.HomeController.show
+
+GET   /owners/find                               controllers.OwnerController.find
+GET   /owners                                    controllers.OwnerController.search(lastName: String ?= "", page: Int ?= 1)
+GET   /owners/new                                controllers.OwnerController.newOwner
+POST  /owners/new                                controllers.OwnerController.create
+GET   /owners/:ownerId                           controllers.OwnerController.show(ownerId: Long)
+GET   /owners/:ownerId/edit                      controllers.OwnerController.edit(ownerId: Long)
+POST  /owners/:ownerId/edit                      controllers.OwnerController.update(ownerId: Long)
+
+GET   /owners/:ownerId/pets/new                  controllers.PetController.newPet(ownerId: Long)
+POST  /owners/:ownerId/pets/new                  controllers.PetController.create(ownerId: Long)
+GET   /owners/:ownerId/pets/:petId/edit          controllers.PetController.edit(ownerId: Long, petId: Long)
+POST  /owners/:ownerId/pets/:petId/edit          controllers.PetController.update(ownerId: Long, petId: Long)
+
+GET   /owners/:ownerId/pets/:petId/visits/new    controllers.VisitController.newVisit(ownerId: Long, petId: Long)
+POST  /owners/:ownerId/pets/:petId/visits/new    controllers.VisitController.create(ownerId: Long, petId: Long)
+
+GET   /vets                                      controllers.VetController.list(page: Int ?= 1)
+
+GET   /language/:code                            controllers.LanguageController.switchTo(code: String)
+
+GET   /assets/*file                              controllers.Assets.versioned(path = "/public", file: Asset)

@@ -1,0 +1,24 @@
+@import play.api.data.Field
+@import views.ViewHelpers.describedBy
+
+@this(fieldError: components.FieldError)
+
+@(field: Field, legend: String, hint: String)(implicit messages: Messages)
+
+<div class="govuk-form-group@if(field.hasErrors) { govuk-form-group--error}">
+  <fieldset class="govuk-fieldset" role="group"@for(ids <- describedBy(field, Some(hint))) { aria-describedby="@ids"}>
+    <legend class="govuk-fieldset__legend">@messages(legend)</legend>
+    <div id="@{field.name}-hint" class="govuk-hint">@messages(hint)</div>
+    @fieldError(field)
+    <div class="govuk-date-input" id="@field.name">
+      @for((part, width) <- Seq("day" -> 2, "month" -> 2, "year" -> 4)) {
+      <div class="govuk-date-input__item">
+        <div class="govuk-form-group">
+          <label class="govuk-label govuk-date-input__label" for="@{field.name}.@part">@messages(s"date.$part")</label>
+          <input class="govuk-input govuk-date-input__input govuk-input--width-@width@if(field.hasErrors) { govuk-input--error}" id="@{field.name}.@part" name="@{field.name}.@part" type="text" inputmode="numeric" value="@field(part).value">
+        </div>
+      </div>
+      }
+    </div>
+  </fieldset>
+</div>

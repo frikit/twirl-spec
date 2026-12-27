@@ -152,7 +152,7 @@ Write one spec file per view and per component, named after it and mirroring
 with `cataloguePage`, then adds the tests of what that view in particular shows.
 This one is compiled and run on every change to the library:
 
-<!-- compiled: consumer/service/test/views/NameViewSpec.scala -->
+<!-- compiled: example/service/test/views/NameViewSpec.scala -->
 ```scala
 package views
 
@@ -174,7 +174,7 @@ class NameViewSpec extends AnyWordSpec with Matchers with TwirlSpec with GovukSe
 
   "the application" should {
     "be built from the service's own configuration" in {
-      app.configuration.get[String]("consumer.marker") mustBe "from-the-service"
+      app.configuration.get[String]("example.marker") mustBe "from-the-service"
     }
   }
 
@@ -328,7 +328,7 @@ A service on MUnit extends `TwirlSuite` instead, which gives the same
 application, DSL, rule traits and catalogue. This suite is compiled and run on
 every change to the library:
 
-<!-- compiled: consumer/service/test/views/NameViewSuite.scala -->
+<!-- compiled: example/service/test/views/NameViewSuite.scala -->
 ```scala
 package views
 
