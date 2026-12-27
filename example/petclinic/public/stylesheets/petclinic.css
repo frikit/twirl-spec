@@ -1,0 +1,25 @@
+/* GOV.UK Frontend's own typeface is licensed for GOV.UK alone. */
+[class^="govuk-"],
+[class*=" govuk-"],
+.govuk-error-summary__list a {
+  font-family: arial, sans-serif;
+}
+
+.petclinic-languages {
+  float: right;
+  margin-top: 15px;
+  font: 16px/1.25 arial, sans-serif;
+}
+
+.petclinic-languages__list {
+  display: flex;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A table too wide for a phone scrolls by itself, rather than the whole page. */
+.petclinic-scroll {
+  overflow-x: auto;
+}

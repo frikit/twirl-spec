@@ -1,0 +1,152 @@
+service.name=PetClinic
+service.information=Service information
+skip.link=Skip to main content
+back=Back
+footer.example=An example service for twirl-spec, based on Spring PetClinic.
+nav.label=Menu
+nav.owners=Find owners
+nav.vets=Vets
+language.label=Language switcher
+
+home.title=Look after your clinic
+home.heading=Look after your clinic
+home.intro=Keep the details of owners, their pets and each visit to a vet.
+home.findOwner=Find an owner
+home.registerOwner=Register an owner
+home.vets=See the clinic’s vets
+
+findOwners.title=Find owners
+findOwners.heading=Find owners
+findOwners.lastName=Owner’s last name
+findOwners.lastName.hint=Enter all or the start of it. Leave this empty to see every owner.
+findOwners.lastName.error.none=No owner has a last name that starts with this
+findOwners.submit=Search
+findOwners.register=Register a new owner
+
+owners.title=Owners
+owners.heading=Owners
+owners.showing=Showing {0} to {1} of {2} owners
+owners.table=Owners and their pets
+owners.name=Name
+owners.address=Address
+owners.city=City
+owners.telephone=Telephone
+owners.pets=Pets
+owners.noPets=None
+
+owner.title=Owner’s details
+owner.caption=Owner
+owner.edit=Change the owner’s details
+owner.pets=Pets
+owner.noPets=This owner has no pets registered.
+owner.addPet=Add a pet
+owner.editPet=Change {0}’s details
+owner.addVisit=Add a visit for {0}
+owner.visits=Visits
+owner.noVisits=None
+
+registerOwner.title=Register an owner
+registerOwner.heading=Register an owner
+registerOwner.submit=Register owner
+registerOwner.success=You have registered this owner
+editOwner.title=Change the owner’s details
+editOwner.heading=Change the owner’s details
+editOwner.submit=Save changes
+editOwner.success=You have changed this owner’s details
+
+addPet.title=Add a pet
+addPet.heading=Add a pet
+addPet.submit=Add pet
+addPet.success=You have added a pet
+editPet.title=Change the pet’s details
+editPet.heading=Change the pet’s details
+editPet.submit=Save changes
+editPet.success=You have changed the pet’s details
+
+addVisit.title=Add a visit
+addVisit.heading=Add a visit
+addVisit.submit=Add visit
+addVisit.success=You have added a visit
+addVisit.previous=Previous visits
+addVisit.previous.date=Date
+addVisit.previous.description=Reason
+
+firstName=First name
+firstName.error.required=Enter the owner’s first name
+firstName.error.tooLong=First name must be {0} characters or fewer
+lastName=Last name
+lastName.error.required=Enter the owner’s last name
+lastName.error.tooLong=Last name must be {0} characters or fewer
+address=Address
+address.error.required=Enter the owner’s address
+address.error.tooLong=Address must be {0} characters or fewer
+city=City
+city.error.required=Enter the owner’s city
+city.error.tooLong=City must be {0} characters or fewer
+telephone=Telephone number
+telephone.hint=10 digits, such as 6085551023
+telephone.error.required=Enter the owner’s telephone number
+telephone.error.tooLong=Telephone number must be {0} characters or fewer
+telephone.error.digits=Telephone number must be 10 digits, such as 6085551023
+
+name=Name
+name.error.required=Enter the pet’s name
+name.error.tooLong=Name must be {0} characters or fewer
+name.error.duplicate=This owner already has a pet with this name
+birthDate=Date of birth
+birthDate.hint=For example, 27 3 2021
+birthDate.error.required=Enter the pet’s date of birth
+birthDate.error.incomplete=Date of birth must include a day, a month and a year
+birthDate.error.real=Date of birth must be a real date
+birthDate.error.future=Date of birth must be today or in the past
+petType=Type of pet
+petType.error.required=Select the type of pet
+petType.cat=Cat
+petType.dog=Dog
+petType.lizard=Lizard
+petType.snake=Snake
+petType.bird=Bird
+petType.hamster=Hamster
+
+date=Date of the visit
+date.hint=For example, 27 3 2027
+date.day=Day
+date.month=Month
+date.year=Year
+date.error.required=Enter the date of the visit
+date.error.incomplete=Date of the visit must include a day, a month and a year
+date.error.real=Date of the visit must be a real date
+date.error.past=Date of the visit must be today or in the future
+description=Reason for the visit
+description.hint=For example, a rabies vaccination
+description.error.required=Enter the reason for the visit
+description.error.tooLong=Reason for the visit must be {0} characters or fewer
+
+vets.title=Vets
+vets.heading=Vets
+vets.table=Vets and their specialties
+vets.name=Name
+vets.specialties=Specialties
+vets.noSpecialties=None
+specialty.radiology=Radiology
+specialty.surgery=Surgery
+specialty.dentistry=Dentistry
+
+pagination.label=Pages
+pagination.previous=Previous page
+pagination.next=Next page
+pagination.page=Page {0}
+
+success.title=Success
+error.summary.title=There is a problem
+error.browser.title.prefix=Error:
+error.home=Go to the start of the service
+
+notFound.title=Page not found
+notFound.heading=Page not found
+notFound.typed=If you typed the web address, check it is correct.
+notFound.pasted=If you pasted the web address, check you copied the whole of it.
+
+problem.title=Sorry, there is a problem with the service
+problem.heading=Sorry, there is a problem with the service
+problem.tryAgain=Try again later.

@@ -1,0 +1,17 @@
+@this()
+
+@()(implicit messages: Messages)
+
+<nav class="petclinic-languages" aria-label="@messages("language.label")">
+  <ul class="petclinic-languages__list">
+    @for((code, name) <- Seq("en" -> "English", "cy" -> "Cymraeg")) {
+    <li>
+      @if(code == messages.lang.code) {
+      <span aria-current="true">@name</span>
+      } else {
+      <a class="govuk-link" href="@routes.LanguageController.switchTo(code)" lang="@code" hreflang="@code">@name</a>
+      }
+    </li>
+    }
+  </ul>
+</nav>

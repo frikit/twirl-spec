@@ -1,0 +1,36 @@
+@import views.ViewHelpers.longDate
+
+@this(layout: Layout, errorSummary: components.ErrorSummary, textInput: components.TextInput, dateInput: components.DateInput, submitButton: components.SubmitButton)
+
+@(form: Form[VisitDetails], owner: Owner, pet: Pet)(implicit request: RequestHeader, messages: Messages)
+
+@layout(title = messages("addVisit.title"), hasErrors = form.hasErrors, back = Some(routes.OwnerController.show(owner.id))) {
+  @errorSummary(form, controls = Map("date" -> "date.day"))
+  <span class="govuk-caption-l">@pet.details.name</span>
+  <h1 class="govuk-heading-l">@messages("addVisit.heading")</h1>
+  @helper.form(action = routes.VisitController.create(owner.id, pet.id), Symbol("novalidate") -> "novalidate") {
+    @helper.CSRF.formField
+    @dateInput(form("date"), legend = "date", hint = "date.hint")
+    @textInput(form("description"), label = "description", hint = Some("description.hint"), width = "govuk-!-width-full")
+    @submitButton("addVisit.submit")
+  }
+  @if(pet.visits.nonEmpty) {
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">@messages("addVisit.previous")</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">@messages("addVisit.previous.date")</th>
+        <th scope="col" class="govuk-table__header">@messages("addVisit.previous.description")</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      @for(visit <- pet.visits) {
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">@longDate(visit.details.date)</td>
+        <td class="govuk-table__cell">@visit.details.description</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+}

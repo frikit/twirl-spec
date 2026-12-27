@@ -248,10 +248,16 @@ The documentation is tested too, in `all/src/test`:
 | `DocsContentSpec` | every install line in `README.md` and `docs/*.md` against the newest `CHANGELOG.md` section; each `<!-- compiled: path -->` snippet against the file it names |
 | `DocsLinksSpec` | relative links resolve; a published page links to a repository-only file by its GitHub URL; `_config.yml`'s header pages exist |
 
-`consumer/` is a separate build of two Play applications that depend on the
+`example/` is a separate build of three Play applications that depend on the
 artifacts `publishLocal` made, run in CI on the oldest and newest supported
-Scala, Java and Play combinations. Its specs are quoted in the docs as compiled
-snippets.
+Scala, Java and Play combinations:
+
+- `petclinic`: a whole service, after Spring PetClinic, with a spec for every
+  view, and journeys over HTTP; its own CI step holds it to 100% coverage;
+- `service`: one view, tested with ScalaTest and MUnit, whose specs the docs
+  quote as compiled snippets;
+- `nofilters`: an application without Play's filters, and so without a CSRF
+  token.
 
 ## Build, CI and release
 
@@ -264,7 +270,7 @@ snippets.
 - `.github/workflows/ci.yml`: format and headers, the release-script tests,
   `check-changelog.sh`, MiMa (skipped for a planned major), coverage, the test
   summary with each module's coverage counts, a run with jsoup's Web query
-  mode, and the consumer matrix.
+  mode, and the example matrix.
 - `.github/workflows/release.yml`: on every push to `main`, runs CI, then
   `.github/scripts/release-plan.sh` decides the version from tags and commit
   subjects (`#minor`, `#major`, `[skip release]`), `check-changelog.sh` checks
@@ -288,6 +294,6 @@ snippets.
 | a new rule | the rule module's `…Standards` object, in a block under 3000 tree nodes | its tests; the README table `ReadmeSpec` prints; the rule count in prose |
 | a new expectation | `core/.../expect/` (the matching `…Expectations` trait) | `ExpectationDslSpec`; the README reference; `writing-view-specs.md` |
 | a catalogue behaviour | `all/.../PageCatalogue.scala` | `PageCatalogueSpec`; the reporter and `TwirlSuite` if names or tags change |
-| the MUnit adapter | `munit/.../TwirlSuite.scala` | `TwirlSuiteSpec`; `consumer/service/test/views/NameViewSuite.scala` |
+| the MUnit adapter | `munit/.../TwirlSuite.scala` | `TwirlSuiteSpec`; `example/service/test/views/NameViewSuite.scala` |
 | a dependency | `project/LibDependencies.scala` | `checkPoms` if a scope changes; the README compatibility table |
 | a guide | `README.md`, `docs/*.md` | the three docs specs; `docs/README.md`'s table and `llms.txt` for a new page |

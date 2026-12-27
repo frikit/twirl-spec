@@ -25,6 +25,10 @@ of all ten modules as one site. These pages are the guide.
 Every page is also listed, for tools that read one, in
 [`llms.txt`](https://frikit.github.io/twirl-spec/llms.txt).
 
+A whole Play service tested this way, with a spec for every view, is in the
+repository at
+[`example/petclinic`](https://github.com/frikit/twirl-spec/tree/main/example/petclinic).
+
 ## Requirements
 
 | | |

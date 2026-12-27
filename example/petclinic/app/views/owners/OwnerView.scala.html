@@ -1,0 +1,61 @@
+@import views.ViewHelpers.longDate
+
+@this(layout: Layout, successBanner: components.SuccessBanner)
+
+@(owner: Owner, success: Option[String] = None)(implicit request: RequestHeader, messages: Messages)
+
+@layout(title = messages("owner.title"), back = Some(routes.OwnerController.find)) {
+  @successBanner(success)
+  <span class="govuk-caption-l">@messages("owner.caption")</span>
+  <h1 class="govuk-heading-l">@owner.details.fullName</h1>
+  <dl class="govuk-summary-list" id="owner-details">
+    @for((name, value) <- Seq("address" -> owner.details.address, "city" -> owner.details.city, "telephone" -> owner.details.telephone)) {
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">@messages(name)</dt>
+      <dd class="govuk-summary-list__value">@value</dd>
+    </div>
+    }
+  </dl>
+  <p class="govuk-body"><a class="govuk-link" href="@routes.OwnerController.edit(owner.id)">@messages("owner.edit")</a></p>
+
+  <h2 class="govuk-heading-m">@messages("owner.pets")</h2>
+  @if(owner.pets.isEmpty) {
+  <p class="govuk-body">@messages("owner.noPets")</p>
+  }
+  @for(pet <- owner.pets) {
+  <div class="govuk-summary-card" id="pet-@pet.id">
+    <div class="govuk-summary-card__title-wrapper">
+      <h3 class="govuk-summary-card__title">@pet.details.name</h3>
+      <ul class="govuk-summary-card__actions">
+        <li class="govuk-summary-card__action"><a class="govuk-link" href="@routes.PetController.edit(owner.id, pet.id)">@messages("owner.editPet", pet.details.name)</a></li>
+        <li class="govuk-summary-card__action"><a class="govuk-link" href="@routes.VisitController.newVisit(owner.id, pet.id)">@messages("owner.addVisit", pet.details.name)</a></li>
+      </ul>
+    </div>
+    <div class="govuk-summary-card__content">
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">@messages("petType")</dt>
+          <dd class="govuk-summary-list__value">@messages(s"petType.${pet.details.petType.code}")</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">@messages("birthDate")</dt>
+          <dd class="govuk-summary-list__value">@longDate(pet.details.birthDate)</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">@messages("owner.visits")</dt>
+          <dd class="govuk-summary-list__value">
+            @if(pet.visits.isEmpty) {@messages("owner.noVisits")} else {
+            <ul class="govuk-list">
+              @for(visit <- pet.visits) {
+              <li>@longDate(visit.details.date): @visit.details.description</li>
+              }
+            </ul>
+            }
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  }
+  <p class="govuk-body"><a class="govuk-link" href="@routes.PetController.newPet(owner.id)">@messages("owner.addPet")</a></p>
+}

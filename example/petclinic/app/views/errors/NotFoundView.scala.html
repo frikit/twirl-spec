@@ -1,0 +1,10 @@
+@this(layout: Layout)
+
+@()(implicit request: RequestHeader, messages: Messages)
+
+@layout(title = messages("notFound.title")) {
+  <h1 class="govuk-heading-l">@messages("notFound.heading")</h1>
+  <p class="govuk-body">@messages("notFound.typed")</p>
+  <p class="govuk-body">@messages("notFound.pasted")</p>
+  <p class="govuk-body"><a class="govuk-link" href="@routes.HomeController.show">@messages("error.home")</a></p>
+}

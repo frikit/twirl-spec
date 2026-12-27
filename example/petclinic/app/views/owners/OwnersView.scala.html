@@ -1,0 +1,32 @@
+@this(layout: Layout, pagination: components.Pagination)
+
+@(owners: PageOf[Owner], lastName: String)(implicit request: RequestHeader, messages: Messages)
+
+@layout(title = messages("owners.title"), back = Some(routes.OwnerController.find)) {
+  <h1 class="govuk-heading-l">@messages("owners.heading")</h1>
+  <p class="govuk-body">@messages("owners.showing", owners.from, owners.to, owners.total)</p>
+  <div class="petclinic-scroll" role="region" aria-labelledby="owners-table" tabindex="0">
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-visually-hidden" id="owners-table">@messages("owners.table")</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        @for(column <- Seq("name", "address", "city", "telephone", "pets")) {
+        <th scope="col" class="govuk-table__header">@messages(s"owners.$column")</th>
+        }
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      @for(owner <- owners.items) {
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header"><a class="govuk-link" href="@routes.OwnerController.show(owner.id)">@owner.details.fullName</a></th>
+        <td class="govuk-table__cell">@owner.details.address</td>
+        <td class="govuk-table__cell">@owner.details.city</td>
+        <td class="govuk-table__cell">@owner.details.telephone</td>
+        <td class="govuk-table__cell">@if(owner.pets.isEmpty) {@messages("owners.noPets")} else {@owner.pets.map(_.details.name).mkString(", ")}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  </div>
+  @pagination(owners)(number => routes.OwnerController.search(lastName, number))
+}

@@ -56,6 +56,11 @@ library across a service:
   instructions to keep in a service; every page is indexed in
   [`llms.txt`](https://frikit.github.io/twirl-spec/llms.txt)
 
+To read a whole service with its specs, see
+[`example/petclinic`](https://github.com/frikit/twirl-spec/tree/main/example/petclinic):
+a Play application with a database, forms and two languages, and a spec for
+every view, held to 100% coverage.
+
 ## Why
 
 Testing a rendered template usually means one of two things: asserting on raw
@@ -128,9 +133,10 @@ authority for that release; this table is kept for the current line.
 |---|---|---|---|---|---|---|
 | 3.x | 3.0.0 | 2.0.1 | 3.3.9 | 17 | 3.2.20 | 1.24.1 |
 
-CI also runs a Play service's view specs against the published artifacts, as a
-service gets them: on Scala 3.3.7 compiled with `-release 11` and Play 3.0.10;
-on Scala 3.9.0 with `-release 21` and the newest Play 3.0.x, as the consumer
+CI also runs the specs of the Play services in
+[`example`](https://github.com/frikit/twirl-spec/tree/main/example) against
+the published artifacts, as a service gets them: on Scala 3.3.7 compiled with
+`-release 11` and Play 3.0.10; on Scala 3.9.0 with `-release 21` and the newest Play 3.0.x, as the example
 build declares it; and on the floor, Java 17 with Scala 3.3.0 and Play 3.0.0,
 where the library itself is built on Java 17.
 

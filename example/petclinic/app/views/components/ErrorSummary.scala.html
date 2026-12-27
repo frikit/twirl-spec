@@ -1,0 +1,21 @@
+@import views.ViewHelpers.errorText
+
+@this()
+
+@* `controls` names the control an error's link goes to, where it is not the field itself: a date's first box. *@
+@(form: Form[?], controls: Map[String, String] = Map.empty)(implicit messages: Messages)
+
+@if(form.hasErrors) {
+<div class="govuk-error-summary" data-module="govuk-error-summary">
+  <div role="alert">
+    <h2 class="govuk-error-summary__title">@messages("error.summary.title")</h2>
+    <div class="govuk-error-summary__body">
+      <ul class="govuk-list govuk-error-summary__list">
+        @for(error <- form.errors) {
+        <li><a href="#@controls.getOrElse(error.key, error.key)">@errorText(error)</a></li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+}

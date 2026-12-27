@@ -118,7 +118,7 @@ lazy val root = Project("twirl-spec", file("."))
       streams.value.log
     ),
     testSummary / aggregate := false,
-    // The POMs makePom wrote for this build's version, as CI's consumer job
+    // The POMs makePom wrote for this build's version, as CI's example job
     // makes them.
     checkPoms := CheckPoms(
       baseDirectory.value,

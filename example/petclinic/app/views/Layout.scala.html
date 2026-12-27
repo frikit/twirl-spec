@@ -1,0 +1,55 @@
+@this(languageToggle: components.LanguageToggle)
+
+@(title: String, hasErrors: Boolean = false, back: Option[Call] = None)(content: Html)(implicit request: RequestHeader, messages: Messages)
+
+<!DOCTYPE html>
+<html class="govuk-template" lang="@messages.lang.code">
+<head>
+  <meta charset="utf-8">
+  <title>@if(hasErrors) {@messages("error.browser.title.prefix") }@title - @messages("service.name")</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="@routes.Assets.versioned("images/paw.svg")" type="image/svg+xml">
+  <link rel="stylesheet" href="@routes.Assets.versioned("lib/govuk-frontend/dist/govuk/govuk-frontend.min.css")">
+  <link rel="stylesheet" href="@routes.Assets.versioned("stylesheets/petclinic.css")">
+  <script type="module" src="@routes.Assets.versioned("javascripts/petclinic.js")"></script>
+</head>
+<body class="govuk-template__body">
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">@messages("skip.link")</a>
+  <header class="govuk-template__header">
+    <section class="govuk-service-navigation" aria-label="@messages("service.information")" data-module="govuk-service-navigation">
+      <div class="govuk-width-container">
+        <div class="govuk-service-navigation__container">
+          <span class="govuk-service-navigation__service-name">
+            <a href="@routes.HomeController.show" class="govuk-service-navigation__link">@messages("service.name")</a>
+          </span>
+          <nav class="govuk-service-navigation__wrapper" aria-label="@messages("nav.label")">
+            <ul class="govuk-service-navigation__list" id="navigation">
+              @for((page, name) <- Seq(routes.OwnerController.find -> "nav.owners", routes.VetController.list() -> "nav.vets")) {
+              <li class="govuk-service-navigation__item@if(request.path == page.path) { govuk-service-navigation__item--active}">
+                <a class="govuk-service-navigation__link" href="@page"@if(request.path == page.path) { aria-current="page"}>@messages(name)</a>
+              </li>
+              }
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </header>
+  <div class="govuk-width-container">
+    @languageToggle()
+    @for(page <- back) {
+    <a href="@page" class="govuk-back-link">@messages("back")</a>
+    }
+    <main class="govuk-main-wrapper" id="main-content">
+      @content
+    </main>
+  </div>
+  <footer class="govuk-template__footer">
+    <div class="govuk-footer">
+      <div class="govuk-width-container">
+        <p class="govuk-body-s">@messages("footer.example")</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -54,6 +54,7 @@ exclude:
   - AGENTS.md
   - ARCHITECTURE.md
   - docs/development
+  - example
   - "*/src"
   - "*/target"
   - project

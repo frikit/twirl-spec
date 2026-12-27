@@ -1,0 +1,15 @@
+@this()
+
+@* What the page before this one did, from the flash cookie. *@
+@(message: Option[String])(implicit messages: Messages)
+
+@for(key <- message) {
+<div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="success-title" data-module="govuk-notification-banner">
+  <div class="govuk-notification-banner__header">
+    <h2 class="govuk-notification-banner__title" id="success-title">@messages("success.title")</h2>
+  </div>
+  <div class="govuk-notification-banner__content">
+    <p class="govuk-notification-banner__heading">@messages(key)</p>
+  </div>
+</div>
+}
